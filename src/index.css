@@ -1,0 +1,229 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   CIRCUITCRAFT — TRUE LIQUID GLASS MATERIAL SYSTEM
+   Neutral warm-graphite foundation (dark) & studio pearl (light)
+   Restrained electric blue strictly for high-intent interactive accents
+   ========================================================================== */
+
+:root {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-condensed: "Barlow Condensed", "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Light environment — studio pearl neutral foundation */
+  --cc-canvas: #eef0f3;
+  --cc-canvas-subtle: #e5e8ed;
+  --cc-canvas-grid: rgba(15, 20, 28, 0.085);
+  --cc-surface-glass: rgba(255, 255, 255, 0.62);
+  --cc-surface-glass-strong: rgba(255, 255, 255, 0.80);
+  --cc-surface-glass-clear: rgba(255, 255, 255, 0.34);
+  --cc-surface-elevated: rgba(255, 255, 255, 0.90);
+  --cc-border: rgba(15, 20, 28, 0.09);
+  --cc-border-strong: rgba(15, 20, 28, 0.16);
+  --cc-specular-top: rgba(255, 255, 255, 0.95);
+  --cc-specular-bottom: rgba(15, 20, 28, 0.07);
+  --cc-text: #111317;
+  --cc-text-secondary: #4e5561;
+  --cc-text-muted: #6f7785;
+  --cc-accent: #2563eb;
+  --cc-accent-hover: #1d4ed8;
+  --cc-accent-soft: rgba(37, 99, 235, 0.10);
+  --cc-shadow-glass: 0 18px 42px -14px rgba(15, 20, 28, 0.14), 0 4px 12px -4px rgba(15, 20, 28, 0.06);
+  --cc-shadow-panel: 0 8px 24px -8px rgba(15, 20, 28, 0.09);
+  --cc-sheen-color: rgba(255, 255, 255, 0.55);
+  --cc-backdrop-orb-a: rgba(37, 99, 235, 0.065);
+  --cc-backdrop-orb-b: rgba(124, 58, 237, 0.045);
+  --cc-backdrop-orb-c: rgba(14, 165, 233, 0.05);
+}
+
+.dark {
+  /* Dark environment — refined warm charcoal & graphite neutral foundation */
+  --cc-canvas: #101114;
+  --cc-canvas-subtle: #15171b;
+  --cc-canvas-grid: rgba(255, 255, 255, 0.055);
+  --cc-surface-glass: rgba(28, 30, 35, 0.58);
+  --cc-surface-glass-strong: rgba(24, 26, 31, 0.78);
+  --cc-surface-glass-clear: rgba(255, 255, 255, 0.04);
+  --cc-surface-elevated: rgba(33, 36, 42, 0.88);
+  --cc-border: rgba(255, 255, 255, 0.09);
+  --cc-border-strong: rgba(255, 255, 255, 0.16);
+  --cc-specular-top: rgba(255, 255, 255, 0.16);
+  --cc-specular-bottom: rgba(0, 0, 0, 0.45);
+  --cc-text: #f3f4f6;
+  --cc-text-secondary: #a5aab5;
+  --cc-text-muted: #7b818e;
+  --cc-accent: #3b82f6;
+  --cc-accent-hover: #2563eb;
+  --cc-accent-soft: rgba(59, 130, 246, 0.16);
+  --cc-shadow-glass: 0 24px 52px -16px rgba(0, 0, 0, 0.65), 0 6px 18px -6px rgba(0, 0, 0, 0.4);
+  --cc-shadow-panel: 0 12px 32px -10px rgba(0, 0, 0, 0.5);
+  --cc-sheen-color: rgba(255, 255, 255, 0.09);
+  --cc-backdrop-orb-a: rgba(59, 130, 246, 0.075);
+  --cc-backdrop-orb-b: rgba(139, 92, 246, 0.05);
+  --cc-backdrop-orb-c: rgba(56, 189, 248, 0.045);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-display);
+    background-color: var(--cc-canvas);
+    color: var(--cc-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--cc-canvas);
+    color: var(--cc-text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.font-condensed {
+  font-family: var(--font-condensed);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Layered neutral atmospheric field giving Liquid Glass real depth to refract */
+.cc-ambient-field {
+  background-color: var(--cc-canvas);
+  background-image:
+    radial-gradient(60% 45% at 18% 8%, var(--cc-backdrop-orb-a), transparent 70%),
+    radial-gradient(50% 45% at 88% 14%, var(--cc-backdrop-orb-b), transparent 68%),
+    radial-gradient(55% 40% at 50% 96%, var(--cc-backdrop-orb-c), transparent 70%);
+}
+
+/* Primary Liquid Glass panel material */
+.liquid-glass {
+  position: relative;
+  background: var(--cc-surface-glass);
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  border: 1px solid var(--cc-border);
+  box-shadow:
+    inset 0 1px 0 0 var(--cc-specular-top),
+    inset 0 -1px 0 0 var(--cc-specular-bottom),
+    var(--cc-shadow-panel);
+}
+
+/* Frosted elevated glass for floating windows, inspectors, and modals */
+.liquid-glass-elevated {
+  position: relative;
+  background: var(--cc-surface-glass-strong);
+  backdrop-filter: blur(36px) saturate(180%);
+  -webkit-backdrop-filter: blur(36px) saturate(180%);
+  border: 1px solid var(--cc-border-strong);
+  box-shadow:
+    inset 0 1px 0 0 var(--cc-specular-top),
+    inset 0 -1px 0 0 var(--cc-specular-bottom),
+    var(--cc-shadow-glass);
+}
+
+/* Ultra-clear thin glass for floating toolbars & navigation tracks */
+.liquid-glass-clear {
+  position: relative;
+  background: var(--cc-surface-glass-clear);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid var(--cc-border);
+  box-shadow: inset 0 1px 0 0 var(--cc-specular-top);
+}
+
+/* Cursor-responsive specular light refraction layer */
+.liquid-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.liquid-sheen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 280ms ease;
+  background: radial-gradient(
+    280px circle at var(--gx, 50%) var(--gy, 20%),
+    var(--cc-sheen-color),
+    transparent 65%
+  );
+  z-index: 0;
+}
+
+.liquid-sheen:hover::before {
+  opacity: 1;
+}
+
+/* Crisp dot grid for the circuit engineering canvas */
+.cc-dot-grid {
+  background-image: radial-gradient(circle, var(--cc-canvas-grid) 1.25px, transparent 1.25px);
+}
+
+/* Subtle engineered scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--cc-border-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cc-text-muted);
+}
+
+/* Current flow animation along energized jumper wires */
+@keyframes cc-current-flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.cc-wire-flow {
+  animation: cc-current-flow 0.9s linear infinite;
+}
+
+/* Acoustic ripple for energized piezo buzzer */
+@keyframes cc-acoustic-ring {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.cc-acoustic-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cc-acoustic-ring 0.9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-wire-flow,
+  .cc-acoustic-pulse {
+    animation: none;
+  }
+}

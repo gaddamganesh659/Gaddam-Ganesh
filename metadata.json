@@ -1,0 +1,6 @@
+{
+  "name": "CircuitCraft",
+  "description": "A precision electronics engineering platform with a Liquid Glass interface, interactive pin-level circuit simulator, breadboard connectivity model, Arduino coding lab, project library, and engineering timer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
